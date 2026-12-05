@@ -1,12 +1,13 @@
 # python-datamuse
 
-**API key required starting February 1, 2027.** From that date, you’ll need
-your own API key to make requests through `python-datamuse`.
-[See the Datamuse announcement.](https://www.datamuse.com/api/)
-
-I’ve asked Datamuse how the library should send the key with `/words` and `/sug`
-requests and how users should sign up for one. Once I have those details, I
-expect to publish a major release with API key support and setup instructions.
+> [!WARNING]
+> **API key required starting February 1, 2027.** From that date, you’ll need
+> your own API key to make requests through `python-datamuse`.
+> [See the Datamuse announcement.](https://www.datamuse.com/api/)
+>
+> I’ve asked Datamuse how the library should send the key with `/words` and `/sug`
+> requests and how users should sign up for one. Once I have those details, I
+> expect to publish a major release with API key support and setup instructions.
 
 [![PyPI](https://img.shields.io/pypi/v/python-datamuse)](https://pypi.org/project/python-datamuse/)
 [![PyPI - License](https://img.shields.io/pypi/l/python-datamuse)](https://github.com/gmarmstrong/python-datamuse/blob/main/LICENSE)
