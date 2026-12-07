@@ -1,20 +1,15 @@
 # python-datamuse
 
 > [!WARNING]
-> **API key required starting February 1, 2027.** From that date, you’ll need
-> your own API key to make requests through `python-datamuse`.
-> [See the Datamuse announcement.](https://www.datamuse.com/api/)
->
-> I’ve asked Datamuse how the library should send the key with `/words` and `/sug`
-> requests and how users should sign up for one. Once I have those details, I
-> expect to publish a major release with API key support and setup instructions.
+> **API key required starting February 1, 2027.** Follow the instructions on
+> the [Datamuse API page](https://datamuse.com/api/) to request a key.
 
 [![PyPI](https://img.shields.io/pypi/v/python-datamuse)](https://pypi.org/project/python-datamuse/)
 [![PyPI - License](https://img.shields.io/pypi/l/python-datamuse)](https://github.com/gmarmstrong/python-datamuse/blob/main/LICENSE)
 [![CodeQL](https://github.com/gmarmstrong/python-datamuse/actions/workflows/codeql-analysis.yml/badge.svg?branch=main)](https://github.com/gmarmstrong/python-datamuse/actions/workflows/codeql-analysis.yml)
 [![Unit testing](https://github.com/gmarmstrong/python-datamuse/actions/workflows/python-testing.yml/badge.svg)](https://github.com/gmarmstrong/python-datamuse/actions/workflows/python-testing.yml)
 
-Python wrapper and scripts for the [Datamuse API](http://datamuse.com/api/).
+Python wrapper and scripts for the [Datamuse API](https://datamuse.com/api/).
 Available on PyPI at <https://pypi.python.org/pypi/python-datamuse>. You can
 install this library with `pip3 install python-datamuse`.
 
@@ -56,11 +51,17 @@ install this library with `pip3 install python-datamuse`.
 - Temporarily removed pandas
 - Changed mode of scripts to executable
 
+## API key configuration
+
+Set the `DATAMUSE_API_KEY` environment variable before running your Python
+program, or pass `Datamuse(api_key=...)` to supply a key explicitly. The client
+sends the key as the `k` query parameter on both word and suggestion requests.
+
 ## Example
 
 ```
 >>> from datamuse import Datamuse
->>> api = Datamuse()
+>>> api = Datamuse()  # reads DATAMUSE_API_KEY
 >>> api.words(rel_rhy='ninth', max=5)  # words that rhyme with "ninth"
 []
 >>> api.words(rel_rhy='orange', max=5)  # words that rhyme with "orange"

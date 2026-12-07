@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 
+import os
+
 import requests
 
 
 class Datamuse(object):
 
-    def __init__(self, max_results=100):
+    def __init__(self, max_results=100, api_key=None):
+        """Use DATAMUSE_API_KEY from the environment if api_key is omitted."""
         self.api_root = 'https://api.datamuse.com'
         self._validate_max(max_results)
         self.max = max_results
+        self._api_key = os.environ.get('DATAMUSE_API_KEY') if api_key is None else api_key
 
     def __repr__(self):
         return '\n'.join(['{0}: {1}'.format(k, v) for k, v in requests.api.__dict__.items()])
@@ -20,6 +24,8 @@ class Datamuse(object):
 
     def _get_resource(self, endpoint, **kwargs):
         url = '/'.join([self.api_root, endpoint])
+        if self._api_key:
+            kwargs.setdefault('k', self._api_key)
         response = requests.get(url, params=kwargs)
         return response.json()
 
