@@ -71,6 +71,10 @@ install this library with `pip3 install python-datamuse`.
 [{'word': 'food', 'score': 3888}, {'word': 'foot', 'score': 3041}, {'word': 'fool', 'score': 1836}, {'word': 'football', 'score': 1424}, {'word': 'footage', 'score': 1328}, {'word': 'footprint', 'score': 1082}, {'word': 'foolish', 'score': 967}, {'word': 'foof', 'score': 930}, {'word': 'footing', 'score': 786}, {'word': 'foolproof', 'score': 697}]
 ```
 
-Note that the default number of results is set to 100. You can set the default
-`max` to something else using the `set_max_default` method, e.g.
-`api.set_max_default(300)`. Datamuse only returns 1000 results max.
+For `words()` calls without a `max` argument, the client requests up to 100
+results by default. Change that default with `Datamuse(max_results=300)` or
+`api.set_max_default(300)`. Set `max` on a `words()` call to override it for
+that request.
+
+`suggest()` does not use the client's default. Pass `max_results` to limit a
+suggestion request; otherwise the API chooses the limit.
