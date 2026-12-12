@@ -58,7 +58,8 @@ class Datamuse(object):
         :param s: Prefix hint string; typically, the characters that
             the user has entered so far into a search box.
         :param max_results: Maximum number of results to return, not to exceed 1000.
-        :param vocabulary: The language vocabulary to use. Currently, `en` and `es` are supported.
+        :param vocabulary: Vocabulary identifier sent as ``v``. Omit it to
+            use the API's default English vocabulary; pass ``"es"`` for Spanish.
         :return: A list of suggested words to the given string s.
         """
         payload = {'s': s}
